@@ -1,0 +1,116 @@
+/* COMEÇO — monocromático, ruína e eclipse. Mantém os seletores do sistema original. */
+:root {
+  --fundo:#080808; --painel:#171717; --painel-escuro:#050505; --borda:#555;
+  --texto:#ededed; --texto-fraco:#b8b8b8; --azul:#333; --azul-claro:#aaa;
+  --verde:#cfcfcf; --vermelho:#b5b5b5; --neon:#eee;
+  color-scheme:dark;
+}
+html { background:#050505; }
+body {
+  min-height:100vh; color:#eee; background-color:#080808;
+  background-image:
+    linear-gradient(180deg,rgba(0,0,0,.54),rgba(0,0,0,.83) 48%,#050505 100%),
+    url("assets/castelo-oeste.png");
+  background-position:center top; background-size:cover; background-repeat:no-repeat;
+  background-attachment:fixed; font-family:Georgia,"Times New Roman",serif;
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(ellipse at 50% 24%,transparent 0,rgba(0,0,0,.12) 35%,rgba(0,0,0,.72) 100%);
+}
+header, main, footer { position:relative; z-index:1; }
+header {
+  overflow:hidden; padding:clamp(34px,6vw,76px) 18px 30px; text-align:center;
+  color:#f4f4f4; background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.35));
+  border-bottom:1px solid #888; box-shadow:0 12px 38px #000b;
+}
+header::before {
+  content:""; position:absolute; width:clamp(130px,24vw,230px); aspect-ratio:1;
+  border-radius:50%; left:50%; top:-42%; transform:translateX(-50%);
+  background:radial-gradient(circle,#050505 0 57%,#111 58% 65%,#777 66%,transparent 72%);
+  box-shadow:0 0 42px #fff2,0 0 110px #fff1;
+}
+header::after {
+  content:""; display:block; width:min(680px,80%); height:1px; margin:22px auto 0;
+  background:linear-gradient(90deg,transparent,#aaa,transparent);
+}
+header .marca-superior { position:relative; margin:0 0 12px; color:#aaa; font:700 10px Arial,sans-serif; letter-spacing:5px; }
+header h1 {
+  position:relative; margin:0; color:#f4f4f4; font-size:clamp(38px,7vw,76px);
+  letter-spacing:clamp(7px,1.5vw,16px); font-weight:900; text-shadow:0 3px 0 #000,0 0 22px #fff3;
+}
+header .subtitulo { position:relative; margin:12px 0 0; color:#ddd; font:700 12px Arial,sans-serif; letter-spacing:4px; }
+header .frase-efeito { position:relative; max-width:720px; margin:16px auto 0; color:#aaa; font-style:italic; font-size:14px; }
+main {
+  width:min(1050px,94%); margin:34px auto; padding:clamp(18px,4vw,34px);
+  color:#eee; background:linear-gradient(145deg,rgba(17,17,17,.96),rgba(5,5,5,.97));
+  border:1px solid #686868; border-radius:3px; box-shadow:0 18px 55px #000d,inset 0 0 38px #fff08;
+  overflow:hidden;
+}
+main::before { content:none!important; display:none!important; }
+h2,h3,h4 { color:#f1f1f1; }
+main>p,.aviso,.campo label,.rotulo { color:#c2c2c2; }
+p { line-height:1.6; }
+button,input,select,textarea { font:inherit; }
+button {
+  padding:11px 16px; color:#f5f5f5; background:linear-gradient(#414141,#171717);
+  border:1px solid #999; border-radius:2px; cursor:pointer; box-shadow:0 3px 10px #0009;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+button:hover { background:linear-gradient(#666,#292929); border-color:#eee; transform:translateY(-1px); }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:2px solid #eee; outline-offset:2px;
+}
+button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+button.secundario { background:#202020; border-color:#666; color:#ddd; }
+button.perigo { background:#292929; border-color:#aaa; color:#fff; }
+input,select,textarea {
+  width:100%; padding:12px; color:#f0f0f0; background:#090909;
+  border:1px solid #666; border-radius:2px;
+}
+select option { background:#090909; color:#eee; }
+.secao,.ficha-bloco,.ficha-item,.monstro-card,.arsenal-ilha,.lore-ilha {
+  color:#eee; background:linear-gradient(145deg,rgba(30,30,30,.97),rgba(10,10,10,.98));
+  border:1px solid #555; border-radius:2px; box-shadow:inset 0 0 22px #fff08;
+}
+.etiqueta,.peso-card { color:#eee; background:#242424; border:1px solid #777; }
+.arsenal-ilha { padding:18px; }
+.arsenal-cabecalho { border-bottom:1px solid #555; }
+.arsenal-cabecalho p,.arma-resumo,.arma-detalhe p { color:#c4c4c4; }
+.microtitulo { color:#bbb; font-size:10px; letter-spacing:2px; font-weight:bold; }
+.selo-sol { color:#eee; border:1px solid #aaa; background:radial-gradient(circle,#777 0%,#222 60%,#050505 100%); box-shadow:0 0 20px #fff2; }
+.arma-registro { background:#0b0b0b; border:1px solid #555; }
+.arma-registro summary:before { color:#eee; }
+.arma-nome { color:#f2f2f2; }
+.arma-registro[open] { border-color:#aaa; box-shadow:0 0 14px #fff1; }
+.arma-detalhe { border-top:1px solid #444; }
+.barra-peso { background:#050505; }
+.barra-peso>div { background:linear-gradient(90deg,#555,#ddd); }
+.lore-ilha { display:none; }
+footer {
+  position:relative; z-index:1; padding:18px; text-align:center; color:#aaa;
+  background:#050505eF; border-top:1px solid #555;
+}
+.painel-controles {
+  position:relative; display:grid; grid-template-columns:minmax(130px,.65fr) minmax(0,1.8fr);
+  gap:18px; width:min(920px,100%); margin:26px auto 0; padding:16px;
+  text-align:left; background:rgba(0,0,0,.7); border:1px solid #666;
+}
+.controle-grupo h2 { margin:0 0 10px; color:#ddd; font:700 10px Arial,sans-serif; letter-spacing:3px; }
+.ambiente-atual { margin:0; color:#eee; font:700 13px Arial,sans-serif; letter-spacing:2px; }
+.ambiente-atual span { color:#aaa; margin-right:7px; }
+.controle-botoes { display:flex; flex-wrap:wrap; gap:8px; }
+.controle-botoes button { font:700 10px Arial,sans-serif; letter-spacing:1px; padding:9px 11px; }
+.controle-botoes button[aria-pressed="true"] { color:#050505; background:#ddd; border-color:#fff; }
+#estado-musica { min-height:1.4em; margin:10px 0 0; color:#bbb; font:12px Arial,sans-serif; }
+@media(max-width:650px) {
+  body { background-attachment:scroll; background-position:center top; }
+  header { padding-top:42px; }
+  .painel-controles { grid-template-columns:1fr; gap:14px; }
+  .controle-botoes button { flex:1 1 145px; }
+  .arma-registro summary { grid-template-columns:1fr 25px; gap:5px; }
+  .arma-registro summary:before { grid-column:2; grid-row:1; }
+  .arma-resumo { grid-column:1; grid-row:2; }
+  .arsenal-cabecalho { align-items:flex-start; }
+  .selo-sol { flex:0 0 48px; }
+}

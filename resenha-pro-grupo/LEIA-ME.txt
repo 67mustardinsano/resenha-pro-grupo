@@ -1,0 +1,32 @@
+# RPG — COMEÇO
+
+## Como abrir
+1. Extraia o arquivo ZIP.
+2. Abra a pasta `resenha-pro-grupo-main` no VS Code.
+3. Abra `index.html` com o Live Server (recomendado).
+
+Não é necessário instalar bibliotecas.
+
+## Ambientação
+A ambientação foi unificada como **Começo**, com tema monocromático, fundo do castelo e atmosfera sombria.
+
+## Música
+O painel no cabeçalho oferece quatro faixas:
+- O DIA QUE OESTE MORREU
+- Caatinga
+- Coração Congelado
+- Soléios
+
+A música só começa quando uma faixa é clicada, porque navegadores bloqueiam áudio automático em muitos casos. O botão "Parar música" interrompe a faixa atual.
+
+## Arquivos principais
+- `index.html`: estrutura da página.
+- `style.css`: estilos-base da interface.
+- `campos-elisios.css`: tema monocromático Começo.
+- `ambientacao-musica.js`: controle da ambientação e das trilhas.
+- `script.js`: sistemas principais do RPG (mantido).
+- `sistemas.js`: raças, metamorfos e regras adicionais (mantido).
+- `assets/castelo-oeste.png`: imagem de fundo.
+- `musica/`: trilhas sonoras.
+
+Os dados dos personagens continuam salvos no `localStorage` do navegador.
